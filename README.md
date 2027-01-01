@@ -9,18 +9,18 @@
   Full Plane 1.5.1 backend parity in one ~19 MB Axum binary. Zero Python, zero Redis, zero Celery.
 </p>
 
-[![Last Commit](https://img.shields.io/github/last-commit/aphelion31/saturn/develop?style=flat-square&logo=github)](https://github.com/aphelion31/saturn/commits/develop)
-[![GitHub Stars](https://img.shields.io/github/stars/aphelion31/saturn?style=flat-square&logo=github)](https://github.com/aphelion31/saturn/stargazers)
-[![GitHub Release](https://img.shields.io/github/v/release/aphelion31/saturn?style=flat-square&logo=github)](https://github.com/aphelion31/saturn/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/aphelion31/saturn/ci.yml?branch=develop&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/aphelion31/saturn/actions/workflows/ci.yml)
+[![Last Commit](https://img.shields.io/github/last-commit/aphelionhq/saturn/develop?style=flat-square&logo=github)](https://github.com/aphelionhq/saturn/commits/develop)
+[![GitHub Stars](https://img.shields.io/github/stars/aphelionhq/saturn?style=flat-square&logo=github)](https://github.com/aphelionhq/saturn/stargazers)
+[![GitHub Release](https://img.shields.io/github/v/release/aphelionhq/saturn?style=flat-square&logo=github)](https://github.com/aphelionhq/saturn/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/aphelionhq/saturn/ci.yml?branch=develop&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/aphelionhq/saturn/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-C96E32?style=flat-square)](LICENSE)
 
 </div>
 
 <div align="center">
 
-  <a href="https://github.com/aphelion31/saturn/releases/download/readme-assets/saturn-demo-v2.mp4">
-    <img src="https://github.com/aphelion31/saturn/releases/download/readme-assets/saturn-demo-v2.webp" alt="Saturn showcase demonstration" width="900">
+  <a href="https://github.com/aphelionhq/saturn/releases/download/readme-assets/saturn-demo-v2.mp4">
+    <img src="https://github.com/aphelionhq/saturn/releases/download/readme-assets/saturn-demo-v2.webp" alt="Saturn showcase demonstration" width="900">
   </a>
 
   <p><em>Saturn 12-second overview (click for 1080p MP4)</em></p>
@@ -217,7 +217,7 @@ scripts/build-web.sh                        # frontend builds
 
 ## Star History
 
-<a href="https://github.com/aphelion31/saturn/stargazers">
+<a href="https://github.com/aphelionhq/saturn/stargazers">
   <img src="docs/images/star-history.svg" alt="Saturn GitHub star history" width="760">
 </a>
 
