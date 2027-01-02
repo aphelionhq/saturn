@@ -1,6 +1,6 @@
 [package]
 name = "saturn"
-version = "1.12.0"
+version = "1.13.0"
 edition = "2024"
 description = "Saturn: lightweight Rust rewrite of the Plane backend, serving the Plane React Router apps"
 license = "AGPL-3.0-only"
@@ -20,6 +20,10 @@ html5ever = "0.40"
 hmac = "0.12"
 lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "tokio1", "tokio1-rustls-tls", "hostname"] }
 argon2 = "0.5"
+opentelemetry = { version = "0.33", default-features = false, features = ["trace"] }
+opentelemetry-http = "0.33"
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "http-proto", "reqwest-blocking-client", "internal-logs"] }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace", "internal-logs"] }
 pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
 rand = "0.8"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "multipart"] }
@@ -30,6 +34,7 @@ sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "chrono", "js
 tokio = { version = "1", features = ["full"] }
 tower-http = { version = "0.6", features = ["fs", "trace", "set-header", "cors"] }
 tracing = "0.1"
+tracing-opentelemetry = { version = "0.34", default-features = false }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 url = "2"
 uuid = { version = "1", features = ["v4", "serde"] }
@@ -38,6 +43,10 @@ chrono-tz = "0.10"
 zxcvbn = "3"
 rust_xlsxwriter = "0.104"
 pdf-writer = "0.15"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+opentelemetry_sdk = { version = "0.33", features = ["testing"] }
 
 [profile.dev.package.argon2]
 opt-level = 3
