@@ -4,7 +4,9 @@
  * See the LICENSE file for details.
  */
 
+import { API_BASE_URL } from "@plane/constants";
 import { initPromise } from "@plane/i18n";
+import { captureCaughtError, startTelemetry } from "@plane/services";
 import { startTransition, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
@@ -13,6 +15,7 @@ import polyfills from "@/lib/polyfills";
 import { isStaleAssetErrorMessage, recoverFromStaleAsset } from "@/lib/stale-asset-error";
 
 void polyfills;
+void startTelemetry("web", API_BASE_URL);
 
 // Production-only: in dev these errors come from the dev server itself (restarts,
 // stale optimized deps) and auto-reloading would mask them.
@@ -44,7 +47,8 @@ void initPromise
         document,
         <StrictMode>
           <HydratedRouter />
-        </StrictMode>
+        </StrictMode>,
+        { onCaughtError: captureCaughtError }
       );
     });
   });
