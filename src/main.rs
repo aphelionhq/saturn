@@ -13,6 +13,7 @@ mod oauth;
 mod outbound;
 mod session;
 mod side_effects;
+mod telemetry;
 mod web;
 mod webhook_out;
 mod workitems;
@@ -48,6 +49,7 @@ use axum::{
 use common::{AppState, Config};
 use std::sync::Arc;
 use tower_http::cors::{Any, CorsLayer};
+use tracing_subscriber::{EnvFilter, Layer, layer::SubscriberExt, util::SubscriberInitExt};
 
 fn plane_cors_origins() -> Vec<String> {
     let explicit: Vec<String> = std::env::var("CORS_ALLOWED_ORIGINS")
@@ -151,6 +153,7 @@ pub fn app(state: AppState) -> Router {
         .merge(user_dash::routes())
         .merge(external::routes())
         .merge(live_http::routes())
+        .merge(telemetry::routes())
         .route("/api/{*rest}", any(web::api_not_found))
         .route("/auth/{*rest}", any(web::not_implemented))
         .layer(middleware::from_fn_with_state(state.clone(), web::origin_check));
@@ -163,6 +166,7 @@ pub fn app(state: AppState) -> Router {
         .layer(middleware::from_fn(web::security_headers))
         .layer(cors_layer())
         .layer(middleware::from_fn(web::peer_header))
+        .layer(middleware::from_fn(telemetry::trace_requests))
         .layer(tower_http::trace::TraceLayer::new_for_http().make_span_with(|request: &axum::http::Request<_>| {
             tracing::info_span!("http", method = %request.method(), path = %request.uri().path())
         }))
@@ -210,9 +214,17 @@ fn env(k: &str, d: &str) -> String {
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    tracing_subscriber::fmt()
-        .with_env_filter(env("RUST_LOG", "info,tower_http=warn"))
+    let telemetry = telemetry::provider();
+    let tracer = telemetry.as_ref().ok().and_then(Option::as_ref);
+    let log_filter = EnvFilter::new(env("RUST_LOG", "info,tower_http=warn"))
+        .add_directive(format!("{}=off", telemetry::TARGET).parse()?);
+    tracing_subscriber::registry()
+        .with(tracing_subscriber::fmt::layer().with_filter(log_filter))
+        .with(tracer.map(telemetry::layer))
         .init();
+    if let Err(error) = &telemetry {
+        tracing::warn!(%error, "trace export disabled: invalid OTLP settings");
+    }
     let url = env("DATABASE_URL", "postgres://localhost/saturn");
     let db = sqlx::postgres::PgPoolOptions::new()
         .max_connections(env("DB_POOL", "10").parse()?)
@@ -265,6 +277,10 @@ async fn main() -> anyhow::Result<()> {
     .await?;
     pages::flush_all_rooms(&shutdown_state).await;
     shutdown_state.db.close().await;
+    if let Ok(Some(provider)) = telemetry {
+        // Flush what is queued; bounded by the SDK's shutdown timeout.
+        let _ = tokio::task::spawn_blocking(move || provider.shutdown()).await;
+    }
     tracing::info!("saturn shutdown complete");
     Ok(())
 }
