@@ -43,3 +43,10 @@ jobs:
         with:
           node-version: 22
       - run: scripts/build-web.sh
+      # Orbit ships the same three apps and takes them from here.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saturn-web
+          path: web/apps/*/build/client
+          if-no-files-found: error
+          retention-days: 7
