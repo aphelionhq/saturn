@@ -23,6 +23,8 @@
     "clean": "rm -rf .turbo && rm -rf .next && rm -rf node_modules && rm -rf dist"
   },
   "dependencies": {
+    "@grafana/faro-web-sdk": "2.18.0",
+    "@grafana/faro-web-tracing": "2.18.0",
     "@plane/constants": "workspace:*",
     "@plane/types": "workspace:*",
     "axios": "catalog:",

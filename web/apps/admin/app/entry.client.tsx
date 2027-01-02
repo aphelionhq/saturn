@@ -4,15 +4,20 @@
  * See the LICENSE file for details.
  */
 
+import { API_BASE_URL } from "@plane/constants";
+import { captureCaughtError, startTelemetry } from "@plane/services";
 import { startTransition, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
+
+void startTelemetry("admin", API_BASE_URL);
 
 startTransition(() => {
   hydrateRoot(
     document,
     <StrictMode>
       <HydratedRouter />
-    </StrictMode>
+    </StrictMode>,
+    { onCaughtError: captureCaughtError }
   );
 });

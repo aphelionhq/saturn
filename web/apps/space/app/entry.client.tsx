@@ -4,10 +4,14 @@
  * See the LICENSE file for details.
  */
 
+import { API_BASE_URL } from "@plane/constants";
 import { initPromise } from "@plane/i18n";
+import { captureCaughtError, startTelemetry } from "@plane/services";
 import { startTransition, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
+
+void startTelemetry("space", API_BASE_URL);
 
 // Initialize i18n before hydrating (the remix-i18next pattern for React
 // Router: await init, then hydrateRoot). The server renders with an
@@ -22,7 +26,8 @@ void initPromise
         document,
         <StrictMode>
           <HydratedRouter />
-        </StrictMode>
+        </StrictMode>,
+        { onCaughtError: captureCaughtError }
       );
     });
   });
